@@ -1,7 +1,7 @@
 # Skills
 
 一组经过精简和重构的 AI agent skills，用于需求澄清、规格沉淀、项目文档、
-原型验证、测试驱动开发、架构评审和交互式学习。
+原型验证、测试驱动开发、架构评审、交互式学习和搜索关键词研究。
 
 这些 skills 可以独立使用，也可以根据任务需要自由组合。它们不是一套必须完整执行的固定工作流。
 
@@ -18,6 +18,7 @@
 | [`tdd`](./skills/tdd/SKILL.md) | 对规则明确的行为执行精简的红灯、绿灯、重构循环。 |
 | [`architecture-review`](./skills/architecture-review/SKILL.md) | 输出有证据支撑的中文架构优化报告。 |
 | [`teach`](./skills/teach/SKILL.md) | 通过结构化课程和学习记录交互式学习技术主题。 |
+| [`google-keyword-intent-research`](./skills/google-keyword-intent-research/SKILL.md) | 拆解看不懂的谷歌搜索关键词，实时搜索验证并分析搜索意图。 |
 
 ## 安装
 

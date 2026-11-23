@@ -18,3 +18,4 @@ Copyright (c) 2026 Matt Pocock.
 | `teach` | Copied with typography changes required by this repository. |
 | `project-docs` | Original work. |
 | `harness-creator` | Original work. |
+| `google-keyword-intent-research` | Original work. |
