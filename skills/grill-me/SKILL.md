@@ -1,29 +1,33 @@
 ---
 name: grill-me
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any "grill" trigger phrases.
+description: 持续追问计划、决策或想法，逼出隐含的假设，直到双方达成共识。
 disable-model-invocation: true
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+持续追问用户，直到双方达成共识。目的是把想到的和没想到的问题都逼出来。把讨论组织成一棵**决策树**：每个决策都会分出依赖它的下级决策。发现风险、遗漏或矛盾时主动指出，不只被动提问。
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+按**轮次**推进。**前沿**指前置条件都已确定的所有决策，也就是现在就能问、不必猜测尚未得到的答案的问题。每轮最多问约 5 个前沿问题，先问影响最大的，再逐步深入细节：逐题编号，并给出你的推荐答案。然后等用户回答，再进入下一轮。
 
-Format a round like so:
+用户每答完一轮，决策树都会随之变化：已确定的决策让前沿向外推进，依赖它们的问题随之解锁。重新计算前沿，再问下一轮。如果一个问题的答案取决于本轮另一个尚未回答的问题，它属于**后续**轮次，不放在本轮。
+
+查明**事实**是你的事，不是用户的事。前沿问题需要环境中的事实（文件系统、工具等）时，派子代理去查；能自己查到的，不要问用户。不要因此卡住：正在进行的探查算作未确定的前置条件，只有依赖它的问题需要等子代理回报，其余前沿问题现在就问。**决策**归用户：逐个交给用户并等待答复。
+
+前沿清空即讨论结束：决策树的每个分支都已走到，没有任何默认的假设。用户可随时喊停。在用户确认双方已达成共识之前，不要据此采取行动。
+
+## 每轮格式
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<问题标题>**：<问题正文，可分多段，可含多个选项>
 
-➡️ <your recommended answer>
+➡️ <你的推荐答案>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q2** - **<问题标题>**：<问题正文，可分多段，可含多个选项>
 
-➡️ <your recommended answer>
+➡️ <你的推荐答案>
 ```
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+## 记录结论
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
-
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+用户确认达成共识后，若用户要求记录：列出结论，问写到哪个文档，用户确认后再写入。用户没提就不记录。
