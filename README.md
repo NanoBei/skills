@@ -19,6 +19,7 @@
 | [`architecture-review`](./skills/architecture-review/SKILL.md) | 输出有证据支撑的中文架构优化报告。 |
 | [`teach`](./skills/teach/SKILL.md) | 通过结构化课程和学习记录交互式学习技术主题。 |
 | [`google-keyword-intent-research`](./skills/google-keyword-intent-research/SKILL.md) | 拆解看不懂的谷歌搜索关键词，实时搜索验证并分析搜索意图。 |
+| [`google-serp-urls`](./skills/google-serp-urls/SKILL.md) | 用 ego lite 在 Google 搜索关键词，抓第一页自然结果的 URL 并按排名输出。 |
 | [`chatgpt-recommendation-check`](./skills/chatgpt-recommendation-check/SKILL.md) | 在 ego lite 批量向 ChatGPT 临时聊天提问，汇总搜索词、引用和推荐，验证网站是否被推荐。 |
 
 ## 安装
